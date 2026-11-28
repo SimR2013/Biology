@@ -43,16 +43,31 @@ body.theme-light .flip-back{background:#e0f6ed;color:#173553}
 <section class="panel hidden" id="game"><h2>🎮 Ecology Challenge</h2><p>Answer quickly to earn points. Correct answers build a streak; the questions cover 6.1–6.3.</p><div class="tools"><button class="btn primary" id="gameStart">Start a new 10-question challenge</button></div><p id="gameStats"></p><h3 id="gamePrompt"></h3><div id="gameChoices"></div><div id="gameFeedback"></div><p><small>The original multiplayer Speed Battle is available in Chapter 4's full Study Cheat. This is a Chapter 6 single-device game.</small></p></section>
 <section class="panel hidden" id="dashboard"><h2>📊 Chapter 6 Dashboard</h2><div id="dashboardBody"></div><div class="tools"><button class="btn" id="clearProgress">Clear Chapter 6 progress</button></div><p><small>All data is saved locally in this browser, separately from Chapter 4.</small></p></section>
 <section class="panel hidden" id="themes"><h2>🎨 Background & color studio</h2><p>Choose a gradient combination or design your own. The entire page background, cards, and accent colors update instantly and are saved on this device.</p>
-<div class="theme-presets" id="themePresets">
-<button class="theme-preset" data-theme="blue" style="--preview:linear-gradient(135deg,#102e55,#266f9e)">🌊 Ocean blue</button>
-<button class="theme-preset" data-theme="forest" style="--preview:linear-gradient(135deg,#092c25,#32876c)">🌲 Forest mint</button>
-<button class="theme-preset" data-theme="sunset" style="--preview:linear-gradient(135deg,#3d2451,#da7557)">🌅 Sunset coral</button>
-<button class="theme-preset" data-theme="aurora" style="--preview:linear-gradient(125deg,#09284a,#256d75,#7453af)">🌌 Aurora</button>
-<button class="theme-preset" data-theme="beach" style="--preview:linear-gradient(125deg,#165b89,#4bb9b0,#e9c98a)">🏖️ Beach</button>
-<button class="theme-preset" data-theme="berry" style="--preview:linear-gradient(125deg,#391c59,#a34679)">🍇 Berry</button>
-<button class="theme-preset" data-theme="light" style="--preview:linear-gradient(125deg,#f1f8ff,#d4e6fa)">☀️ Light</button>
-</div>
-<h3>Custom gradient</h3>
+<div class="theme-presets" id="themePresets"><button class="theme-preset" data-theme="blue" style="--preview:linear-gradient(135deg,#0b1e36,#235c83)">🌊 Ocean Blue</button>
+<button class="theme-preset" data-theme="forest" style="--preview:linear-gradient(135deg,#092c25,#32876c)">🌲 Forest Mint</button>
+<button class="theme-preset" data-theme="sunset" style="--preview:linear-gradient(135deg,#3d2451,#da7557)">🌅 Sunset Coral</button>
+<button class="theme-preset" data-theme="aurora" style="--preview:linear-gradient(135deg,#09284a,#7453af)">🌌 Aurora</button>
+<button class="theme-preset" data-theme="beach" style="--preview:linear-gradient(135deg,#165b89,#4bb9b0)">🏖️ Tropical Beach</button>
+<button class="theme-preset" data-theme="berry" style="--preview:linear-gradient(135deg,#391c59,#a34679)">🍇 Berry Crush</button>
+<button class="theme-preset" data-theme="light" style="--preview:linear-gradient(135deg,#f1f8ff,#d4e6fa)">☀️ Arctic Light</button>
+<button class="theme-preset" data-theme="midnight" style="--preview:linear-gradient(135deg,#080f28,#26386d)">🌙 Midnight Sky</button>
+<button class="theme-preset" data-theme="lavender" style="--preview:linear-gradient(135deg,#33265a,#9573c7)">💜 Lavender Dream</button>
+<button class="theme-preset" data-theme="rose" style="--preview:linear-gradient(135deg,#622c4f,#d780a7)">🌹 Rose Quartz</button>
+<button class="theme-preset" data-theme="ember" style="--preview:linear-gradient(135deg,#301b28,#b95336)">🔥 Ember Glow</button>
+<button class="theme-preset" data-theme="sage" style="--preview:linear-gradient(135deg,#263b33,#719f7b)">🍃 Sage Meadow</button>
+<button class="theme-preset" data-theme="ice" style="--preview:linear-gradient(135deg,#123b57,#62b6d9)">🧊 Glacier Ice</button>
+<button class="theme-preset" data-theme="citrus" style="--preview:linear-gradient(135deg,#524026,#d99947)">🍊 Citrus Splash</button>
+<button class="theme-preset" data-theme="galaxy" style="--preview:linear-gradient(135deg,#17143c,#554295)">🪐 Cosmic Galaxy</button>
+<button class="theme-preset" data-theme="peacock" style="--preview:linear-gradient(135deg,#082f3b,#1e8b9b)">🦚 Peacock Teal</button>
+<button class="theme-preset" data-theme="cherry" style="--preview:linear-gradient(135deg,#512744,#c65f89)">🍒 Cherry Blossom</button>
+<button class="theme-preset" data-theme="desert" style="--preview:linear-gradient(135deg,#49312d,#ab7861)">🏜️ Desert Dusk</button>
+<button class="theme-preset" data-theme="cobalt" style="--preview:linear-gradient(135deg,#0c1c54,#2e6cce)">🔷 Electric Cobalt</button>
+<button class="theme-preset" data-theme="moss" style="--preview:linear-gradient(135deg,#1e3424,#587c42)">🌿 Moss Grove</button>
+<button class="theme-preset" data-theme="candy" style="--preview:linear-gradient(135deg,#614d8a,#d07eae)">🍬 Cotton Candy</button>
+<button class="theme-preset" data-theme="volcano" style="--preview:linear-gradient(135deg,#241a27,#984347)">🌋 Volcanic Night</button>
+<button class="theme-preset" data-theme="lagoon" style="--preview:linear-gradient(135deg,#093e56,#1ca2a4)">🐬 Blue Lagoon</button>
+<button class="theme-preset" data-theme="gold" style="--preview:linear-gradient(135deg,#47301e,#bc8444)">✨ Golden Hour</button></div>
+<h3>Optional: make your own gradient</h3>
 <div class="theme-editor">
 <label>Start color <input id="bgStartColor" type="color" value="#0b1e36"></label>
 <label>End color <input id="bgEndColor" type="color" value="#235c83"></label>
@@ -194,13 +209,30 @@ document.getElementById("dashboardBody").innerHTML='<div class="smallStat"><b>'+
 }
 document.getElementById("clearProgress").onclick=()=>{if(!confirm("Clear saved Chapter 6 progress on this device?"))return;topicTally={};store();localStorage.removeItem("bio-vault-chapter6-scores");renderDashboard()};
 const palettes={
- blue:["#0b1e36","#235c83","#a2d4ff","#172f4d","#3c6387","#eef6ff","#b8cde0"],
- forest:["#092c25","#32876c","#a8e6c1","#183d31","#39705d","#f0fff4","#b5d9c6"],
- sunset:["#3d2451","#da7557","#ffc1a8","#522f43","#8a5770","#fff4ef","#e6c3cd"],
- aurora:["#09284a","#7453af","#80efcb","#263457","#4c6194","#f1f5ff","#d1d9eb"],
- beach:["#165b89","#4bb9b0","#f4df9a","#195777","#468e99","#f9f8ea","#cce9ea"],
- berry:["#391c59","#a34679","#f2abd4","#50345f","#895982","#fff3fb","#e7c9e2"],
- light:["#f1f8ff","#d4e6fa","#285f91","#ffffff","#9fbacf","#173553","#49667e"]
+blue:["#0b1e36","#235c83","#a2d4ff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+forest:["#092c25","#32876c","#a8e6c1","#203650","#55748d","#f3f8ff","#c0d3e6"],
+sunset:["#3d2451","#da7557","#ffc1a8","#203650","#55748d","#f3f8ff","#c0d3e6"],
+aurora:["#09284a","#7453af","#80efcb","#203650","#55748d","#f3f8ff","#c0d3e6"],
+beach:["#165b89","#4bb9b0","#f4df9a","#203650","#55748d","#f3f8ff","#c0d3e6"],
+berry:["#391c59","#a34679","#f2abd4","#203650","#55748d","#f3f8ff","#c0d3e6"],
+light:["#f1f8ff","#d4e6fa","#285f91","#ffffff","#9fbacf","#173553","#49667e"],
+midnight:["#080f28","#26386d","#a2bfff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+lavender:["#33265a","#9573c7","#e1c7ff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+rose:["#622c4f","#d780a7","#ffd4e9","#203650","#55748d","#f3f8ff","#c0d3e6"],
+ember:["#301b28","#b95336","#ffd09c","#203650","#55748d","#f3f8ff","#c0d3e6"],
+sage:["#263b33","#719f7b","#d5f1c7","#203650","#55748d","#f3f8ff","#c0d3e6"],
+ice:["#123b57","#62b6d9","#e0f8ff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+citrus:["#524026","#d99947","#ffe29b","#203650","#55748d","#f3f8ff","#c0d3e6"],
+galaxy:["#17143c","#554295","#c7a5ff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+peacock:["#082f3b","#1e8b9b","#b2f4e9","#203650","#55748d","#f3f8ff","#c0d3e6"],
+cherry:["#512744","#c65f89","#ffcadc","#203650","#55748d","#f3f8ff","#c0d3e6"],
+desert:["#49312d","#ab7861","#f4cba9","#203650","#55748d","#f3f8ff","#c0d3e6"],
+cobalt:["#0c1c54","#2e6cce","#abdbff","#203650","#55748d","#f3f8ff","#c0d3e6"],
+moss:["#1e3424","#587c42","#c1e6a6","#203650","#55748d","#f3f8ff","#c0d3e6"],
+candy:["#614d8a","#d07eae","#ffe1f4","#203650","#55748d","#f3f8ff","#c0d3e6"],
+volcano:["#241a27","#984347","#ffad85","#203650","#55748d","#f3f8ff","#c0d3e6"],
+lagoon:["#093e56","#1ca2a4","#b1f4e9","#203650","#55748d","#f3f8ff","#c0d3e6"],
+gold:["#47301e","#bc8444","#ffe4a5","#203650","#55748d","#f3f8ff","#c0d3e6"]
 };
 const themeKey="biology-study-cheat-theme";
 function isColor(v){return /^#[0-9a-f]{6}$/i.test(v)}
