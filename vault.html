@@ -17,9 +17,19 @@ body.on-picker #chapterPicker{display:block}body.on-picker #frame,body.on-picker
 body.on-picker header{justify-content:center;padding:16px}.pickerSub{margin:35px auto 0;color:#c2d6e9;font-size:.84rem}
 @media(max-width:400px){.pickerChoices{gap:12px}.pickerCircle{width:43vw;border-width:3px;padding:9px}.pickerCircle small{line-height:1.2}}
 @media(max-width:700px){body:not(.on-picker) header{padding:6px 8px}body:not(.on-picker) #app{height:100dvh}}
-</style></head><body><div id="app"><header><div class="brand">🧬 BIOLOGY STUDY CHEAT</div><a href="index.html" style="color:#cdeaff;text-decoration:none;background:#254362;border:1px solid #587a99;padding:9px 12px;border-radius:10px;white-space:nowrap;font-weight:700">◉ All Chapters</a><nav aria-label="Navigate study sections">
+
+#quickTheme{background:#315b7d;color:white;border:1px solid #8cafc9;border-radius:10px;padding:9px 12px;white-space:nowrap;cursor:pointer}
+#themeDock{position:fixed;right:10px;top:60px;z-index:9999;width:min(390px,calc(100vw - 20px));max-height:calc(100dvh - 70px);overflow:auto;border:1px solid #7da4c0;border-radius:18px;background:#172e4a;color:#fff;padding:17px;box-shadow:0 20px 60px #0009}
+#themeDock[hidden]{display:none!important}#themeDock p{margin:14px 0 8px;color:#c5dcef}
+.themeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.themeGrid button{background:var(--preview);color:white;min-height:55px;border:2px solid #fff5;border-radius:10px;cursor:pointer;font-weight:800;text-shadow:0 1px 4px #000}
+.themeColors{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.themeColors label{display:grid;gap:4px;font-size:.85rem}.themeColors input{width:100%;height:42px;border:0;background:transparent}.themeColors select{min-height:40px;background:#203f60;color:white;border:1px solid #7090b2;border-radius:8px}
+#themeApply,#themeClose{background:#a2d4ff;color:#102743;border:0;border-radius:10px;padding:11px 14px;font-weight:800;margin:12px 7px 0 0;cursor:pointer}
+@media(max-width:700px){#quickTheme{font-size:.78rem;min-height:36px;padding:7px 10px;margin-top:6px}#themeDock{top:84px;max-height:calc(100dvh - 90px)}}</style></head><body><div id="app"><header><div class="brand">🧬 BIOLOGY STUDY CHEAT</div><a href="index.html" style="color:#cdeaff;text-decoration:none;background:#254362;border:1px solid #587a99;padding:9px 12px;border-radius:10px;white-space:nowrap;font-weight:700">◉ All Chapters</a><nav aria-label="Navigate study sections">
 <button data-view="home">⌂ Home</button><button data-view="chapter6">🦋 Chapter 6</button><button data-view="chapter" data-mode="course">📘 Crash Course</button><button data-view="chapter" data-mode="flash">🧠 Cards</button><button data-view="chapter" data-mode="smart">🚀 Smart</button><button data-view="chapter" data-mode="exam">🎯 Exam</button><button data-view="race">⚡ Speed Battle</button><button data-view="forge">🎮 BioForge</button><button data-view="themes">🎨 Themes</button><button data-view="kindred">🧩 Kindred</button><button data-view="archive">📁 Source Archive</button>
-</nav></header><main id="chapterPicker" aria-label="Select a biology chapter">
+</nav><button type="button" id="quickTheme" aria-expanded="false" aria-controls="themeDock">🎨 Background</button><aside id="themeDock" hidden aria-label="Background and gradient colors"><strong>🎨 Background studio</strong><p>Preset gradients</p><div class="themeGrid">
+<button data-preset="blue" style="--preview:linear-gradient(135deg,#0b1e36,#235c83)">Ocean blue</button><button data-preset="forest" style="--preview:linear-gradient(135deg,#092c25,#32876c)">Forest mint</button><button data-preset="sunset" style="--preview:linear-gradient(135deg,#3d2451,#da7557)">Sunset</button><button data-preset="aurora" style="--preview:linear-gradient(135deg,#09284a,#7453af)">Aurora</button><button data-preset="beach" style="--preview:linear-gradient(135deg,#165b89,#4bb9b0)">Beach</button><button data-preset="berry" style="--preview:linear-gradient(135deg,#391c59,#a34679)">Berry</button><button data-preset="light" style="--preview:linear-gradient(135deg,#f1f8ff,#d4e6fa);color:#173553">Light</button></div>
+<p>Make your own combination</p><div class="themeColors"><label>Start<input type="color" id="themeStart" value="#0b1e36"></label><label>End<input type="color" id="themeEnd" value="#235c83"></label><label>Accent<input type="color" id="themeAccent" value="#a2d4ff"></label><label>Direction<select id="themeAngle"><option value="135">Diagonal</option><option value="90">Horizontal</option><option value="180">Vertical</option><option value="45">Reverse diagonal</option></select></label></div><button id="themeApply">Apply custom gradient</button><button id="themeClose">Close</button></aside></header><main id="chapterPicker" aria-label="Select a biology chapter">
 <div style="font-size:.85rem;letter-spacing:.17em;color:#a6d8ff;font-weight:800">BIOLOGY STUDY CHEAT</div>
 <h1>What chapter are you studying?</h1>
 <p>Pick a circle to open your own chapter study session.</p>
@@ -59,4 +69,32 @@ document.getElementById('chooseChapter6').onclick=()=>BIO_NAV({view:'chapter6'})
 addEventListener('popstate',()=>{const u=new URL(location.href);show({view:u.searchParams.get('view')||'home',mode:u.searchParams.get('mode')||'',topic:u.searchParams.get('topic')||''})});
 const sel=document.getElementById('archiveSelect'),area=document.getElementById('archiveContent');Object.keys(ARCHIVE).forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.append(opt)});sel.onchange=()=>area.value=ARCHIVE[sel.value];sel.onchange();document.getElementById('archiveExport').onclick=()=>{const blob=new Blob([area.value],{type:'text/plain'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=sel.value.split('/').pop();link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
 const u=new URL(location.href);show({view:u.searchParams.get('view')||'home',mode:u.searchParams.get('mode')||'',topic:u.searchParams.get('topic')||''});
+</script><script>
+(function(){
+const options={
+blue:["#0b1e36","#235c83","#a2d4ff"],forest:["#092c25","#32876c","#a8e6c1"],sunset:["#3d2451","#da7557","#ffc1a8"],aurora:["#09284a","#7453af","#80efcb"],beach:["#165b89","#4bb9b0","#f4df9a"],berry:["#391c59","#a34679","#f2abd4"],light:["#f1f8ff","#d4e6fa","#285f91"]
+},key="biology-study-cheat-theme";
+const saved=()=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
+const isColor=x=>/^#[0-9a-f]{6}$/i.test(x);
+const valid=v=>{const preset=options[v?.name]||options.blue;return{start:isColor(v?.start)?v.start:preset[0],end:isColor(v?.end)?v.end:preset[1],accent:isColor(v?.accent)?v.accent:preset[2],angle:[45,90,135,180].includes(Number(v?.angle))?Number(v.angle):135,name:v?.name||"blue"}};
+let current=valid(saved());
+function sync(){document.getElementById("themeStart").value=current.start;document.getElementById("themeEnd").value=current.end;document.getElementById("themeAccent").value=current.accent;document.getElementById("themeAngle").value=current.angle}
+function apply(v){current=valid(v);const background="linear-gradient("+current.angle+"deg,"+current.start+","+current.end+")";
+document.getElementById("chapterPicker").style.setProperty("background",background,"important");
+document.documentElement.style.setProperty("--study-bg",background);
+document.getElementById("frame").style.background=background;
+const frame=document.getElementById("frame");try{
+const doc=frame.contentDocument;if(doc&&doc.documentElement){
+let css=doc.getElementById("study-cheat-background-overrides");if(!css){css=doc.createElement("style");css.id="study-cheat-background-overrides";doc.head.append(css)}
+css.textContent="html,body{background:"+background+" !important;background-attachment:fixed!important}body{--accent:"+current.accent+" !important;--a:"+current.accent+" !important}main,.container{background-color:transparent!important}";}}
+catch(e){}
+sync();try{localStorage.setItem(key,JSON.stringify(current))}catch{}
+}
+document.getElementById("frame").addEventListener("load",()=>apply(current));
+document.getElementById("quickTheme").onclick=()=>{const dock=document.getElementById("themeDock");dock.hidden=!dock.hidden;document.getElementById("quickTheme").setAttribute("aria-expanded",String(!dock.hidden))};
+document.getElementById("themeClose").onclick=()=>{document.getElementById("themeDock").hidden=true;document.getElementById("quickTheme").setAttribute("aria-expanded","false")};
+document.querySelectorAll("#themeDock [data-preset]").forEach(b=>b.onclick=()=>{const p=options[b.dataset.preset];apply({name:b.dataset.preset,start:p[0],end:p[1],accent:p[2],angle:135})});
+document.getElementById("themeApply").onclick=()=>apply({name:"custom",start:document.getElementById("themeStart").value,end:document.getElementById("themeEnd").value,accent:document.getElementById("themeAccent").value,angle:Number(document.getElementById("themeAngle").value)});
+apply(current);
+})();
 </script></body></html>
