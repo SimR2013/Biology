@@ -25,7 +25,7 @@ main{width:min(100%,940px);margin:auto;padding:clamp(30px,6vh,70px) 18px calc(50
 .note{font-size:.83rem;color:#aec9e2;margin:36px auto 0;max-width:560px}
 @media(max-width:375px){.choices{gap:10px}.chapter{width:43vw;padding:8px;border-width:3px}.chapter strong{font-size:1.04rem}.chapter small{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.chapter{transition:none}}
-</style>
+.landingThemes{max-width:690px;margin:29px auto 0}#landingThemeToggle,#landingApply{border:1px solid #9bc7e3;background:#284e74;color:white;border-radius:12px;min-height:45px;padding:10px 16px;cursor:pointer;font:700 1rem system-ui}#landingThemePanel{border:1px solid #719ab8;border-radius:18px;padding:16px;background:#0b1d34dc;margin-top:14px}#landingThemePanel[hidden]{display:none}.landingSwatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px}.landingSwatches button{min-height:60px;border:2px solid #ffffff55;background:var(--preview);color:white;border-radius:12px;font:800 .9rem system-ui;text-shadow:0 1px 3px #000;cursor:pointer}.landingCustom{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}.landingCustom label{display:grid;text-align:left;gap:6px;font-size:.8rem}.landingCustom input[type=color]{width:66px;height:42px;background:none;border:0}.landingCustom select{background:#203f60;color:white;border:1px solid #719ab8;border-radius:8px;min-height:40px}</style>
 </head>
 <body>
 <main>
@@ -44,7 +44,14 @@ main{width:min(100%,940px);margin:auto;padding:clamp(30px,6vh,70px) 18px calc(50
 <small>Communities &amp; Biodiversity</small>
 </a>
 </div>
-<p class="note">Chapter 6 includes separate Easy Practice and Harder Test modes. Chapter 4 retains its original features.</p>
+<div class="landingThemes"><button type="button" id="landingThemeToggle" aria-expanded="false">🎨 Change background</button><div id="landingThemePanel" hidden><div class="landingSwatches"><button data-color-theme="blue" style="--preview:linear-gradient(120deg,#0b1e36,#235c83)">Ocean</button><button data-color-theme="forest" style="--preview:linear-gradient(120deg,#092c25,#32876c)">Forest</button><button data-color-theme="sunset" style="--preview:linear-gradient(120deg,#3d2451,#da7557)">Sunset</button><button data-color-theme="aurora" style="--preview:linear-gradient(120deg,#09284a,#7453af)">Aurora</button><button data-color-theme="beach" style="--preview:linear-gradient(120deg,#165b89,#4bb9b0)">Beach</button><button data-color-theme="berry" style="--preview:linear-gradient(120deg,#391c59,#a34679)">Berry</button><button data-color-theme="light" style="--preview:linear-gradient(120deg,#f1f8ff,#d4e6fa);color:#173553">Light</button></div><div class="landingCustom"><label>Start <input type="color" id="landingStart" value="#0b1e36"></label><label>End <input type="color" id="landingEnd" value="#235c83"></label><label>Accent <input type="color" id="landingAccent" value="#a2d4ff"></label><label>Direction <select id="landingAngle"><option value="135">Diagonal</option><option value="90">Horizontal</option><option value="180">Vertical</option><option value="45">Reverse</option></select></label></div><button id="landingApply">Apply custom gradient</button></div></div><p class="note">Chapter 6 includes separate Easy Practice and Harder Test modes. Chapter 4 retains its original features.</p>
 </main>
-</body>
+<script>(function(){const p={blue:["#0b1e36","#235c83","#a2d4ff"],forest:["#092c25","#32876c","#a8e6c1"],sunset:["#3d2451","#da7557","#ffc1a8"],aurora:["#09284a","#7453af","#80efcb"],beach:["#165b89","#4bb9b0","#f4df9a"],berry:["#391c59","#a34679","#f2abd4"],light:["#f1f8ff","#d4e6fa","#285f91"]},key="biology-study-cheat-theme";const $=id=>document.getElementById(id);
+function valid(v){const def=p[v?.name]||p.blue,hex=x=>/^#[0-9a-f]{6}$/i.test(x);return{name:v?.name||"blue",start:hex(v?.start)?v.start:def[0],end:hex(v?.end)?v.end:def[1],accent:hex(v?.accent)?v.accent:def[2],angle:[45,90,135,180].includes(Number(v?.angle))?Number(v.angle):135}}
+function apply(v){const t=valid(v);document.body.style.background="linear-gradient("+t.angle+"deg,"+t.start+","+t.end+")";document.body.style.backgroundAttachment="fixed";document.documentElement.style.setProperty("--study-accent",t.accent);$("landingStart").value=t.start;$("landingEnd").value=t.end;$("landingAccent").value=t.accent;$("landingAngle").value=t.angle;try{localStorage.setItem(key,JSON.stringify(t))}catch{}}
+$("landingThemeToggle").onclick=()=>{const panel=$("landingThemePanel");panel.hidden=!panel.hidden;$("landingThemeToggle").setAttribute("aria-expanded",String(!panel.hidden))};
+document.querySelectorAll("[data-color-theme]").forEach(b=>b.onclick=()=>{const x=p[b.dataset.colorTheme];apply({name:b.dataset.colorTheme,start:x[0],end:x[1],accent:x[2],angle:135})});
+$("landingApply").onclick=()=>apply({name:"custom",start:$("landingStart").value,end:$("landingEnd").value,accent:$("landingAccent").value,angle:Number($("landingAngle").value)});
+try{apply(JSON.parse(localStorage.getItem(key))||{name:"blue"})}catch{apply({name:"blue"})}
+})();</script></body>
 </html>
