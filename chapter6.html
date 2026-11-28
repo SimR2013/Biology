@@ -316,7 +316,7 @@ document.getElementById("simPrev").onclick=()=>{if(simIndex>0){simIndex--;render
 document.getElementById("simNext").onclick=()=>{if(simIndex<21){simIndex++;renderSim()}};
 
 const themePanel=document.getElementById("themes");themePanel.classList.remove("hidden");themePanel.setAttribute("role","dialog");themePanel.setAttribute("aria-label","Choose from 25 background themes");
-themePanel.innerHTML='<button type="button" id="closeChapterTheme" aria-label="Close theme picker" class="themeClose">✕ Close</button>'+themePanel.innerHTML;
+themePanel.insertAdjacentHTML("afterbegin",'<button type="button" id="closeChapterTheme" aria-label="Close theme picker" class="themeClose">✕ Close</button>');
 document.body.appendChild(themePanel);
 themePanel.classList.add("themeOverlayHidden");
 function toggleChapterTheme(show){themePanel.classList.remove("hidden");const active=typeof show==="boolean"?show:themePanel.classList.contains("themeOverlayHidden");themePanel.classList.toggle("themeOverlayHidden",!active);document.getElementById("headerThemeButton").setAttribute("aria-expanded",String(active));if(active)themePanel.scrollTop=0}
