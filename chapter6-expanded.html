@@ -156,7 +156,7 @@ answer=function(n){if(!answered){const q=pool[idx];if(q)record(q,n===q[4])}origi
 document.getElementById("tabs").addEventListener("click",e=>{
 const b=e.target.closest("[data-tab]");if(b)for(const id of extra)document.getElementById(id).classList.add("hidden")
 },true);
-function openExtra(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.extra===t));for(const id of sectionIds)document.getElementById(id).classList.toggle("hidden",id!==t);history.replaceState(null,"","#"+t);if(t==="dashboard")renderDashboard();if(t==="tutor")renderTutor();if(t==="generator")renderGenerator();if(t==="smart")renderSmart()}
+function openExtra(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.extra===t));for(const id of sectionIds){if(id!=="themes")document.getElementById(id).classList.toggle("hidden",id!==t)}history.replaceState(null,"","#"+t);if(t==="dashboard")renderDashboard();if(t==="tutor")renderTutor();if(t==="generator")renderGenerator();if(t==="smart")renderSmart()}
 document.querySelectorAll("[data-extra]").forEach(b=>b.onclick=()=>{if(b.dataset.extra==="themes"){document.getElementById("headerThemeButton").click();return}openExtra(b.dataset.extra);document.getElementById(b.dataset.extra).scrollIntoView({block:"start",behavior:"smooth"})});
 let lastGenerated=null;let seen=new Set(seenHistory());
 function drawOptions(where,q,resultId,onDone){
@@ -319,7 +319,7 @@ const themePanel=document.getElementById("themes");themePanel.classList.remove("
 themePanel.innerHTML='<button type="button" id="closeChapterTheme" aria-label="Close theme picker" class="themeClose">✕ Close</button>'+themePanel.innerHTML;
 document.body.appendChild(themePanel);
 themePanel.classList.add("themeOverlayHidden");
-function toggleChapterTheme(show){const active=typeof show==="boolean"?show:themePanel.classList.contains("themeOverlayHidden");themePanel.classList.toggle("themeOverlayHidden",!active);document.getElementById("headerThemeButton").setAttribute("aria-expanded",String(active));if(active)themePanel.scrollTop=0}
+function toggleChapterTheme(show){themePanel.classList.remove("hidden");const active=typeof show==="boolean"?show:themePanel.classList.contains("themeOverlayHidden");themePanel.classList.toggle("themeOverlayHidden",!active);document.getElementById("headerThemeButton").setAttribute("aria-expanded",String(active));if(active)themePanel.scrollTop=0}
 document.getElementById("headerThemeButton").onclick=()=>toggleChapterTheme();
 document.getElementById("closeChapterTheme").onclick=()=>toggleChapterTheme(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleChapterTheme(false)});
