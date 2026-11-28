@@ -52,7 +52,9 @@ function valid(v){const def=p[v?.name]||p.blue,hex=x=>/^#[0-9a-f]{6}$/i.test(x);
 function apply(v){const t=valid(v);document.querySelectorAll("[data-color-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.colorTheme===t.name)));document.body.style.setProperty("background","linear-gradient("+t.angle+"deg,"+t.start+","+t.end+")","important");document.body.style.backgroundAttachment="fixed";document.documentElement.style.setProperty("--study-accent",t.accent);$("landingStart").value=t.start;$("landingEnd").value=t.end;$("landingAccent").value=t.accent;$("landingAngle").value=t.angle;try{localStorage.setItem(key,JSON.stringify(t))}catch{}}
 $("landingThemeToggle").onclick=()=>{const panel=$("landingThemePanel");panel.hidden=!panel.hidden;$("landingThemeToggle").setAttribute("aria-expanded",String(!panel.hidden))};
 document.querySelectorAll("[data-color-theme]").forEach(b=>b.onclick=()=>{const x=p[b.dataset.colorTheme];apply({name:b.dataset.colorTheme,start:x[0],end:x[1],accent:x[2],angle:135})});
-$("landingApply").onclick=()=>apply({name:"custom",start:$("landingStart").value,end:$("landingEnd").value,accent:$("landingAccent").value,angle:Number($("landingAngle").value)});
+function landingCustom(){apply({name:"custom",start:$("landingStart").value,end:$("landingEnd").value,accent:$("landingAccent").value,angle:Number($("landingAngle").value)})}
+$("landingApply").onclick=()=>{landingCustom();$("landingApply").textContent="✓ Colors applied";setTimeout(()=>$("landingApply").textContent="Apply custom gradient",1400)};
+for(const id of ["landingStart","landingEnd","landingAccent","landingAngle"]){$(id).addEventListener("change",()=>{$("landingThemePanel").style.borderColor=$("landingAccent").value})}
 try{apply(JSON.parse(localStorage.getItem(key))||{name:"blue"})}catch{apply({name:"blue"})}
 })();</script></body>
 </html>
