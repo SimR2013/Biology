@@ -12,11 +12,11 @@
 
 <section class="panel hidden" id="simulation">
 <h2>⏱️ Full Test Simulation</h2>
-<p>Real countdown based on elapsed clock time, 30 multiple-choice questions, and 2 written responses. Answer any question in any order. Your test submits automatically when time expires. No answer reveal until submission.</p>
-<div class="tools"><label>Time limit <select id="simDuration"><option value="35">35 minutes (default)</option><option value="25">25 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><button class="btn primary" id="simStart">Start New Simulation</button><button class="btn hidden" id="simSubmit">Submit Test Now</button></div>
+<p>Real countdown based on elapsed clock time, 20 multiple-choice questions, and 2 written responses. Answer any question in any order. Your test submits automatically when time expires. No answer reveal until submission.</p>
+<div class="tools"><label>Time limit <select id="simDuration"><option value="50">50 minutes (actual test)</option><option value="35">35 minutes (short practice)</option><option value="60">60 minutes (extra time)</option></select></label><button class="btn primary" id="simStart">Start New Simulation</button><button class="btn hidden" id="simSubmit">Submit Test Now</button></div>
 <div id="simStatus" class="tile">Ready to begin · Select a duration and start.</div>
 <div id="simBody" class="hidden">
-<div class="tools"><strong style="font-variant-numeric:tabular-nums;font-size:1.3rem">⏳ <span id="simClock">35:00</span></strong><span id="simCounter"></span></div>
+<div class="tools"><strong style="font-variant-numeric:tabular-nums;font-size:1.3rem">⏳ <span id="simClock">50:00</span></strong><span id="simCounter"></span></div>
 <div class="progress"><i id="simProgress"></i></div><div class="tools"><button class="btn" id="simPrev">← Previous</button><button class="btn" id="simNext">Next →</button></div>
 <h3 id="simPrompt"></h3><div id="simOptions"></div>
 </div><div id="simResults"></div>
@@ -148,11 +148,11 @@ const simWritten=[
 ["Explain the relationship between tolerance range, physiological stress and reproduction.",W[3][1]]
 ];
 function clearSimTimer(){if(simTimer){clearInterval(simTimer);simTimer=null}}
-function testItems(){const chosen=shuffledUnique(Q).slice(0,30);rememberQuestions(chosen);const written=shuffle(simWritten).slice(0,2);return chosen.map(q=>({type:"mc",q})).concat(written.map(w=>({type:"write",w})))}
+function testItems(){const chosen=shuffledUnique(Q).slice(0,20);rememberQuestions(chosen);const written=shuffle(simWritten).slice(0,2);return chosen.map(q=>({type:"mc",q})).concat(written.map(w=>({type:"write",w})))}
 function beginSimulation(){
 if(sim&&!sim.finished&&!confirm("Discard your unfinished test and start a new one?"))return;
 clearSimTimer();const duration=Number(document.getElementById("simDuration").value)*60;
-sim={items:testItems(),answers:Array(32).fill(null),end:Date.now()+duration*1000,duration,finished:false};simIndex=0;
+sim={items:testItems(),answers:Array(22).fill(null),end:Date.now()+duration*1000,duration,finished:false};simIndex=0;
 document.getElementById("simResults").innerHTML="";document.getElementById("simBody").classList.remove("hidden");
 document.getElementById("simSubmit").classList.remove("hidden");document.getElementById("simStatus").textContent="Test in progress. Answers are not graded until submission.";
 renderSim();tickSim();simTimer=setInterval(tickSim,250)
@@ -163,32 +163,32 @@ if(remain===0)finishSimulation(true)}
 function renderSim(){
 if(!sim||sim.finished)return;
 const x=sim.items[simIndex];
-document.getElementById("simCounter").textContent="Question "+(simIndex+1)+" of 32";
-document.getElementById("simProgress").style.width=(sim.answers.filter(x=>x!==null&&x!=="").length/32*100)+"%";
-document.getElementById("simPrev").disabled=simIndex===0;document.getElementById("simNext").disabled=simIndex===31;
+document.getElementById("simCounter").textContent="Question "+(simIndex+1)+" of 22";
+document.getElementById("simProgress").style.width=(sim.answers.filter(x=>x!==null&&x!=="").length/22*100)+"%";
+document.getElementById("simPrev").disabled=simIndex===0;document.getElementById("simNext").disabled=simIndex===21;
 document.getElementById("simPrompt").textContent=x.type==="mc"?x.q[2]:x.w[0];
 const options=document.getElementById("simOptions");options.innerHTML="";
 if(x.type==="mc"){x.q[3].forEach((val,i)=>{const b=document.createElement("button");b.className="choice"+(sim.answers[simIndex]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+val;b.onclick=()=>{sim.answers[simIndex]=i;renderSim()};options.append(b)})}
-else{const t=document.createElement("textarea");t.placeholder="Write a detailed scientific explanation here...";t.value=sim.answers[simIndex]||"";t.oninput=()=>{sim.answers[simIndex]=t.value;document.getElementById("simProgress").style.width=(sim.answers.filter(x=>x!==null&&x!=="").length/32*100)+"%"};options.append(t)}
+else{const t=document.createElement("textarea");t.placeholder="Write a detailed scientific explanation here...";t.value=sim.answers[simIndex]||"";t.oninput=()=>{sim.answers[simIndex]=t.value;document.getElementById("simProgress").style.width=(sim.answers.filter(x=>x!==null&&x!=="").length/22*100)+"%"};options.append(t)}
 }
 function finishSimulation(auto){
 if(!sim||sim.finished)return;sim.finished=true;clearSimTimer();
 let right=0,wrong=[];sim.items.forEach((item,i)=>{if(item.type!=="mc")return;if(sim.answers[i]===item.q[4])right++;else wrong.push({number:i+1,correct:item.q[3][item.q[4]],explanation:item.q[5],source:item.q[6],yourAnswer:sim.answers[i]===null?"Unanswered":item.q[3][sim.answers[i]]})});
 const answered=sim.answers.filter(x=>x!==null&&x!=="").length;
 const elapsed=Math.min(sim.duration,Math.max(0,sim.duration-Math.ceil((sim.end-Date.now())/1000)));
-document.getElementById("simStatus").textContent=(auto?"Time expired: test auto-submitted.":"Test submitted.")+" "+answered+"/32 answered · "+right+"/30 MC correct · "+Math.floor(elapsed/60)+"m "+elapsed%60+"s elapsed.";
+document.getElementById("simStatus").textContent=(auto?"Time expired: test auto-submitted.":"Test submitted.")+" "+answered+"/22 answered · "+right+"/20 MC correct · "+Math.floor(elapsed/60)+"m "+elapsed%60+"s elapsed.";
 document.getElementById("simBody").classList.add("hidden");document.getElementById("simSubmit").classList.add("hidden");
 const review=document.createElement("div");review.className="tile";
-review.innerHTML="<h3>Multiple-choice results: "+right+"/30</h3><p>Written responses are for self-review and are not automatically scored.</p>";
+review.innerHTML="<h3>Multiple-choice results: "+right+"/20</h3><p>Written responses are for self-review and are not automatically scored.</p>";
 wrong.forEach(x=>{const entry=document.createElement("div");entry.className="feedback";entry.innerHTML="<strong>Question "+x.number+"</strong>";const p=document.createElement("p");p.textContent="Your answer: "+x.yourAnswer+" | Correct: "+x.correct+". "+x.explanation+" Source: "+x.source;entry.append(p);review.append(entry)});
-sim.items.slice(30).forEach((item,i)=>{const entry=document.createElement("div");entry.className="feedback";const title=document.createElement("h3");title.textContent="Written response "+(i+1);entry.append(title);for(const label of ["Question: "+item.w[0],"Your response: "+(sim.answers[i+30]||"(blank)"),"Model: "+item.w[1]]){const p=document.createElement("p");p.textContent=label;entry.append(p)}review.append(entry)});
+sim.items.slice(20).forEach((item,i)=>{const entry=document.createElement("div");entry.className="feedback";const title=document.createElement("h3");title.textContent="Written response "+(i+1);entry.append(title);for(const label of ["Question: "+item.w[0],"Your response: "+(sim.answers[i+20]||"(blank)"),"Model: "+item.w[1]]){const p=document.createElement("p");p.textContent=label;entry.append(p)}review.append(entry)});
 document.getElementById("simResults").replaceChildren(review);
-try{let old=JSON.parse(localStorage.getItem(simKey)||"[]");old.push({date:new Date().toISOString(),score:right,total:30,auto,answered,elapsed});localStorage.setItem(simKey,JSON.stringify(old.slice(-30)))}catch{}
+try{let old=JSON.parse(localStorage.getItem(simKey)||"[]");old.push({date:new Date().toISOString(),score:right,total:20,auto,answered,elapsed});localStorage.setItem(simKey,JSON.stringify(old.slice(-30)))}catch{}
 }
 document.getElementById("simStart").onclick=beginSimulation;
 document.getElementById("simSubmit").onclick=()=>{if(confirm("Submit your test now and reveal the results?"))finishSimulation(false)};
 document.getElementById("simPrev").onclick=()=>{if(simIndex>0){simIndex--;renderSim()}};
-document.getElementById("simNext").onclick=()=>{if(simIndex<31){simIndex++;renderSim()}};
+document.getElementById("simNext").onclick=()=>{if(simIndex<21){simIndex++;renderSim()}};
 
 const initial=location.hash.slice(1);if(extra.includes(initial))openExtra(initial);
 })();
