@@ -243,7 +243,7 @@ function applyTheme(settings){
  const root=document.documentElement, vars={"--bg":start,"--panel":pal[3],"--line":pal[4],"--a":accent,"--t":pal[5],"--muted":pal[6]};
  for(const [k,v] of Object.entries(vars))root.style.setProperty(k,v);
  root.style.setProperty("--page-background","linear-gradient("+angle+"deg,"+start+","+end+")");
- root.style.setProperty("--header-background",pal[3]);
+ root.style.setProperty("--header-background",pal[3]);document.querySelectorAll(".panel,.tile:not(.flip-card)").forEach(el=>{el.style.borderColor=pal[4]});
  document.body.classList.toggle("theme-light",t.name==="light");
  document.getElementById("bgStartColor").value=start;document.getElementById("bgEndColor").value=end;document.getElementById("accentColor").value=accent;document.getElementById("gradientAngle").value=String(angle);
  document.getElementById("themePreview").style.background="linear-gradient("+angle+"deg,"+start+","+end+")";
@@ -253,8 +253,9 @@ function applyTheme(settings){
 function readTheme(){try{return JSON.parse(localStorage.getItem(themeKey)||"null")}catch{return null}}
 document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{const pal=palettes[b.dataset.theme];applyTheme({name:b.dataset.theme,start:pal[0],end:pal[1],accent:pal[2],angle:135})});
 function custom(){applyTheme({name:"custom",start:document.getElementById("bgStartColor").value,end:document.getElementById("bgEndColor").value,accent:document.getElementById("accentColor").value,angle:Number(document.getElementById("gradientAngle").value)})}
-for(const id of ["bgStartColor","bgEndColor","accentColor","gradientAngle"])document.getElementById(id).addEventListener("input",custom);
-document.getElementById("applyCustomTheme").onclick=custom;
+function previewCustom(){const a=document.getElementById("bgStartColor").value,b=document.getElementById("bgEndColor").value,angle=Number(document.getElementById("gradientAngle").value);document.getElementById("themePreview").style.background="linear-gradient("+angle+"deg,"+a+","+b+")"}
+for(const id of ["bgStartColor","bgEndColor","accentColor","gradientAngle"]){const el=document.getElementById(id);el.addEventListener("input",previewCustom);el.addEventListener("change",previewCustom)}
+document.getElementById("applyCustomTheme").onclick=()=>{custom();document.getElementById("applyCustomTheme").textContent="✓ Custom colors applied";setTimeout(()=>document.getElementById("applyCustomTheme").textContent="Apply custom colors",1400)};
 document.getElementById("resetTheme").onclick=()=>applyTheme({name:"blue"});
 applyTheme(readTheme()||{name:"blue"});
 let seconds=1500,clockRunning=false,lastUpdate=0;
