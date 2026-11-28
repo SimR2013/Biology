@@ -90,6 +90,9 @@ sync();try{localStorage.setItem(key,JSON.stringify(current))}catch{}
 document.getElementById("frame").addEventListener("load",()=>apply(current));
 const dock=document.getElementById("themeDock");document.body.appendChild(dock);
 document.getElementById("quickTheme").onclick=()=>{dock.hidden=!dock.hidden;document.getElementById("quickTheme").setAttribute("aria-expanded",String(!dock.hidden));if(!dock.hidden)dock.scrollTop=0};
+const oldThemeNavigation=document.querySelector('nav button[data-view="themes"]');
+if(oldThemeNavigation){oldThemeNavigation.textContent="🎨 Themes · 25";oldThemeNavigation.onclick=()=>document.getElementById("quickTheme").click()}
+
 document.getElementById("themeClose").onclick=()=>{document.getElementById("themeDock").hidden=true;document.getElementById("quickTheme").setAttribute("aria-expanded","false")};
 document.querySelectorAll("#themeDock [data-preset]").forEach(b=>b.onclick=()=>{const p=options[b.dataset.preset];apply({name:b.dataset.preset,start:p[0],end:p[1],accent:p[2],angle:135})});
 document.getElementById("themeApply").onclick=()=>apply({name:"custom",start:document.getElementById("themeStart").value,end:document.getElementById("themeEnd").value,accent:document.getElementById("themeAccent").value,angle:Number(document.getElementById("themeAngle").value)});
