@@ -97,6 +97,7 @@ document.getElementById("themeClose").onclick=()=>{document.getElementById("them
 document.querySelectorAll("#themeDock [data-preset]").forEach(b=>b.onclick=()=>{const p=options[b.dataset.preset];apply({name:b.dataset.preset,start:p[0],end:p[1],accent:p[2],angle:135})});
 function applyCustomVault(){apply({name:"custom",start:document.getElementById("themeStart").value,end:document.getElementById("themeEnd").value,accent:document.getElementById("themeAccent").value,angle:Number(document.getElementById("themeAngle").value)});document.getElementById("themeApply").textContent="✓ Custom gradient applied";setTimeout(()=>document.getElementById("themeApply").textContent="Apply custom gradient",1400)}
 document.getElementById("themeApply").onclick=applyCustomVault;
+for(const id of ["themeStart","themeEnd","themeAccent","themeAngle"])document.getElementById(id).addEventListener("change",applyCustomVault);
 apply(current);
 })();
 </script></body></html>
