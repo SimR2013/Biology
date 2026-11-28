@@ -79,7 +79,7 @@ function sync(){document.getElementById("themeStart").value=current.start;docume
 function apply(v){current=valid(v);document.querySelectorAll("#themeDock [data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===current.name)));const background="linear-gradient("+current.angle+"deg,"+current.start+","+current.end+")";
 document.getElementById("chapterPicker").style.setProperty("background",background,"important");
 document.documentElement.style.setProperty("--study-bg",background);
-document.getElementById("frame").style.background=background;
+document.getElementById("frame").style.background=background;document.getElementById("app").style.background=background;
 const frame=document.getElementById("frame");try{
 const doc=frame.contentDocument;if(doc&&doc.documentElement){
 let css=doc.getElementById("study-cheat-background-overrides");if(!css){css=doc.createElement("style");css.id="study-cheat-background-overrides";doc.head.append(css)}
@@ -95,7 +95,8 @@ if(oldThemeNavigation){oldThemeNavigation.textContent="🎨 Themes · 25";oldThe
 
 document.getElementById("themeClose").onclick=()=>{document.getElementById("themeDock").hidden=true;document.getElementById("quickTheme").setAttribute("aria-expanded","false")};
 document.querySelectorAll("#themeDock [data-preset]").forEach(b=>b.onclick=()=>{const p=options[b.dataset.preset];apply({name:b.dataset.preset,start:p[0],end:p[1],accent:p[2],angle:135})});
-document.getElementById("themeApply").onclick=()=>apply({name:"custom",start:document.getElementById("themeStart").value,end:document.getElementById("themeEnd").value,accent:document.getElementById("themeAccent").value,angle:Number(document.getElementById("themeAngle").value)});
+function applyCustomVault(){apply({name:"custom",start:document.getElementById("themeStart").value,end:document.getElementById("themeEnd").value,accent:document.getElementById("themeAccent").value,angle:Number(document.getElementById("themeAngle").value)});document.getElementById("themeApply").textContent="✓ Custom gradient applied";setTimeout(()=>document.getElementById("themeApply").textContent="Apply custom gradient",1400)}
+document.getElementById("themeApply").onclick=applyCustomVault;
 apply(current);
 })();
 </script></body></html>
